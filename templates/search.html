@@ -1,0 +1,44 @@
+{%extends "base.html"%}
+{%block content%}
+
+<div class="container rounded w-70 mt-3 mb-5 text-center">
+    <form method="post">
+        <div class="row align-items-start mt-5 mb-5 mr-5 ml-5">>
+        {{ form.hidden_tag() }}
+        <div class="col"></div>
+        <div class="col-6">
+            {{ form.search (class="form-control mb-2") }}
+        </div>
+        <div class="col">
+            {{ form.submit (class="btn btn-dark mx-1") }}
+        </div>
+        </div>
+    </form>
+    </div>
+</div>
+<div class="container bg-white rounded w-70 mt-3 mb-5 text-center">
+    <div class="row align-items-start">
+        {% if results %}
+        {% for result in results %}
+        <div class="row align-items-start mt-5 mb-5 mr-5 ml-5">
+                    <div class="col-sm align-self-start">
+                        <a href="/books/{{result ['id']}}"><img class="img1" src="/static/{{ result ['img'] }}" width="70" height="100"></a><br>
+                        </div>
+                    <div class="col-sm">
+                        <a href="/books/{{result ['id']}}"><label>{{ result ["author"] }}</label></a>
+                        </div>
+                    <div class="col-sm">
+                        <a href="/books/{{result ['id']}}"><label> {{ result ["name"] }} </label></a>
+                    </div>
+        </div>
+        {%endfor%}
+        {% else %}
+                        <<div class="col-sm"></div>
+                        <div class="col-sm">
+                        No results found.
+                        </div>
+                        <<div class="col-sm"></div>
+        {% endif %}
+        </div>
+</div>
+{%endblock%}

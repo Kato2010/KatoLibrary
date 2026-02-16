@@ -1,0 +1,46 @@
+{%extends "base.html"%}
+{%block content%}
+
+<div class="container bg-white rounded w-50 mt-3 mb-2 text-center">
+    <div class="d-flex w-50 flex-column mx-auto">
+        <h2 class="mt-5">Edit</h2><br>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {{ form.hidden_tag() }}
+
+            <p>Username: {{ current_user.username }}</p><br>
+
+            {{ form.password (class="form-control mb-2", placeholder=form.password.label.text) }}
+
+            {% for error in form.password.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+
+            {{ form.repeat_password (class="form-control mb-2", placeholder=form.repeat_password.label.text) }}
+
+            {% for error in form.repeat_password.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+
+            {{ form.birthday.label }}
+            {{ form.birthday (class="form-control mb-2") }}
+
+            {{ form.gender.label }}
+            {{ form.gender }}
+
+            {{ form.country.label }}
+            {{ form.country (class="form-select mb-2") }}
+
+            {{ form.profile_image.label }}
+            {{ form.profile_image(class="form-control") }}
+
+            {% for error in form.profile_image.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+
+            {{ form.submit (class="mt-5 mb-3 btn btn-success") }}
+        </form>
+    </div>
+</div>
+{%endblock%}

@@ -1,0 +1,19 @@
+{%extends "base.html"%}
+{%block content%}
+<div class="container bg-white rounded w-70 mt-3 mb-5 text-center">
+        <table class="table">
+    <thead>
+    <th> Username </th>
+    <th> Rating </th>
+    </thead>
+    <tbody>
+    {% for user in top_N %}
+        <tr>
+            <th><b>{{ loop.index }}. {{ user ["username"] }}</b></th>
+            <td> {{ user ["user_rating"] }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+</div>
+{% endblock %}

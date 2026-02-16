@@ -1,0 +1,25 @@
+{%extends "base.html"%}
+{%block content%}
+<div class="container bg-white rounded w-70 mt-3 mb-5 text-center">
+    {% if current_user.role == "admin" %}
+    <table class="table">
+    <thead>
+    <th> Username </th>
+    <th> Action </th>
+    </thead>
+    <tbody>
+    {% for user in all_users %}
+        <tr>
+            <th><b>{{ loop.index }}. {{ user ["username"] }}</b></th>
+            {% if user ["role"] != "admin" %}
+            <td> <a href="/delete_user/{{ user ['id'] }}" class="btn btn-danger">Delete</a></td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+    {% else %}
+    Error: You have no permission!
+    {% endif %}
+</div>
+{% endblock %}

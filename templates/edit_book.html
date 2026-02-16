@@ -1,0 +1,82 @@
+{%extends "base.html"%}
+{%block content%}
+
+<div class="container rounded w-60 mt-3 mb-2 text-left">
+
+        <h2 class="mt-5 text-center">Edit Book</h2><br>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {{ form.hidden_tag() }}
+
+            <div class="row w-70"><div class="col ml-3 mr-3"> Name: </div>
+            <div class="col ml-3 mr-3">{{ form.book_name (class="form-control mb-2", placeholder=form.book_name.label.text) }}</div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> Author: </div>
+            <div class="col ml-3 mr-3">{{ form.book_author (class="form-control mb-2", placeholder=form.book_author.label.text) }}</div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> Description: </div>
+            <div class="col ml-3 mr-3">{{ form.book_description (class="form-control mb-2", placeholder=form.book_description.label.text) }}</div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> Reward Points: </div>
+            <div class="col ml-3 mr-3">{{ form.book_price_in_rw (class="form-control mb-2", placeholder=form.book_price_in_rw.label.text) }}</div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> Cover: </div>
+            <div class="col ml-3 mr-3">
+            {% if form.book_image.data %}
+                <p>Current file: <img class="img1" src="/static/{{ form.book_image.data }}" width="70" height="100" alt="Current image"></p>
+                <!-- For an image, you could display it: -->
+            {% else %}
+                <p>No file currently uploaded.</p>
+            {% endif %}
+            {{ form.book_image.label }}
+            {{ form.book_image(class="form-control") }}
+
+            {% for error in form.book_image.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+
+            </div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> PDF: </div>
+            <div class="col ml-3 mr-3">
+            {% if form.book_pdf.data %}
+                <p>Current file: <a href="/downloads/{{ id }}"> {{ form.book_pdf.data }} </a></p>
+                <!-- For an image, you could display it: -->
+            {% else %}
+                <p>No file currently uploaded.</p>
+            {% endif %}
+            {{ form.book_pdf.label }}
+            {{ form.book_pdf(class="form-control") }}<br><br>
+
+            {% for error in form.book_pdf.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+
+            </div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3">
+               <h2 class="mb-5"> Book Quiz </h2>
+            </div></div>
+            
+			{% for quiz_entry in form.add_quiz %}
+            <div class="row w-70"><div class="col ml-3 mr-3">
+			            <h5> Question {{ loop.index }} </h5><br>
+            </div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3">
+            {{ quiz_entry.book_q_id }}
+            {{ quiz_entry.book_question (class="form-control mb-2", placeholder=quiz_entry.book_question.label.text) }}<br>
+            </div></div>
+
+            <div class="row w-70"><div class="col ml-3 mr-3"> 1) </div><div class="col ml-3 mr-3"> {{ quiz_entry.book_answer1 (class="form-control mb-2", placeholder=quiz_entry.book_answer1.label.text) }}</div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> 2) </div><div class="col ml-3 mr-3"> {{ quiz_entry.book_answer2 (class="form-control mb-2", placeholder=quiz_entry.book_answer2.label.text) }}</div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> 3) </div><div class="col ml-3 mr-3"> {{ quiz_entry.book_answer3 (class="form-control mb-2", placeholder=quiz_entry.book_answer3.label.text) }}</div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> 4) </div><div class="col ml-3 mr-3"> {{ quiz_entry.book_answer4 (class="form-control mb-2", placeholder=quiz_entry.book_answer4.label.text) }}</div></div>
+            <div class="row w-70"><div class="col ml-3 mr-3"> {{ quiz_entry.correct_answer.label }} </div>
+            <div class="col ml-3 mr-3">{{ quiz_entry.correct_answer (class="form-control mb-2", placeholder=quiz_entry.correct_answer.label.text) }}<br></div></div>
+			{% endfor %}
+
+			<div class="row w-70">
+            <div class="col-5"></div>
+            <div class="col-sm">
+            {{ form.submit_add_quiz (class="mt-2 mb-3 btn btn-success") }}</div>
+            <div class="col-sm">
+            {{ form.submit_save (class="mt-2 mb-3 btn btn-success") }}</div>
+            <div class="col-5"></div></div>
+        </form>
+</div>
+{%endblock%}

@@ -1,0 +1,32 @@
+{%extends "base.html"%}
+{%block content%}
+
+<div class="container bg-white rounded w-50 mt-3 mb-2 text-center">
+    <div class="d-flex w-50 flex-column mx-auto">
+        <h2 class="mt-5">Add Question</h2><br>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {{ form.hidden_tag() }}
+
+            <h5> Question </h5><br>
+
+            {{ form.quiz_question (class="form-control mb-2", placeholder=form.quiz_question.label.text) }}<br>
+
+            {{ form.quiz_answer1.label }}
+            {{ form.quiz_answer1 (class="form-control mb-2") }}<br>
+            {{ form.quiz_answer2.label }}
+            {{ form.quiz_answer2 (class="form-control mb-2") }}<br>
+            {{ form.quiz_answer3.label }}
+            {{ form.quiz_answer3 (class="form-control mb-2") }}<br>
+            {{ form.quiz_answer4.label }}
+            {{ form.quiz_answer4 (class="form-control mb-2") }}<br>
+
+            {{ form.correct_answer (class="form-control mb-2") }}<br>
+
+            {{ form.submit_add_quiz (class="mt-2 mb-3 btn btn-success") }}
+            {{ form.submit_done (class="mt-2 mb-3 btn btn-success") }}
+        </form>
+    </div>
+</div>
+{%endblock%}

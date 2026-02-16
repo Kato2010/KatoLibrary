@@ -1,0 +1,44 @@
+{%extends "base.html"%}
+{%block content%}
+
+<div class="container bg-white rounded w-50 mt-3 mb-2 text-center">
+    <div class="d-flex w-50 flex-column mx-auto">
+        <h2 class="mt-5">Add Book</h2><br>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {{ form.hidden_tag() }}
+
+            {{ form.book_name (class="form-control mb-2", placeholder=form.book_name.label.text) }}
+            {{ form.book_author (class="form-control mb-2", placeholder=form.book_author.label.text) }}
+            {{ form.book_description (class="form-control mb-2", placeholder=form.book_description.label.text) }}
+            {{ form.book_price_in_rw (class="form-control mb-2", placeholder=form.book_price_in_rw.label.text) }}
+
+
+            {{ form.book_image.label }}
+            {{ form.book_image(class="form-control") }}
+
+            {% for error in form.book_image.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+
+            {{ form.book_pdf.label }}
+            {{ form.book_pdf(class="form-control") }}<br><br>
+
+            {% for error in form.book_pdf.errors %}
+                <span style="color: red;">{{ error }}</span><br>
+            {% endfor %}
+
+            <h2 class="mb-5"> Book Quiz </h2>
+
+            <h5> Questions </h5><br>
+
+            {{ form.add_quiz (class="form-control mb-2") }}<br>
+
+            {{ form.submit_add_quiz (class="mt-2 mb-3 btn btn-success") }}
+
+            {{ form.submit_create (class="mt-2 mb-3 btn btn-success") }}
+        </form>
+    </div>
+</div>
+{%endblock%}
